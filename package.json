@@ -1,16 +1,26 @@
 {
   "name": "api-pokemon-ts",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description":"Pokédex TypeScript Lite - Consulta e catálogo local de Pokémon via PokeAPI",
+  "main": "dist/main.js",
+  "type": "module",
   "scripts": {
+    "dev": "tsx watch src/main.ts",
     "build": "tsc",
-    "start": "node dist/main.js"
-  },
-  "keywords": [],
-  "author": "",
+    "start": "npm run build && node dist/main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "keywords": [
+     "pokemon",
+    "typescript",
+    "nodejs",
+    "pokeapi"
+  ],
+  "author": "Dayana do Valle",
   "license": "ISC",
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
   }
 }
