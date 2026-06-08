@@ -1,0 +1,22 @@
+[
+  {
+    "id": 2,
+    "nome": "ivysaur",
+    "tipos": ["grass", "poison"],
+    "altura": 10,
+    "peso": 130,
+    "hp": 60,
+    "ataque": 62,
+    "defesa": 63
+  },
+  {
+    "id": 25,
+    "nome": "pikachu",
+    "tipos": ["electric"],
+    "altura": 4,
+    "peso": 60,
+    "hp": 35,
+    "ataque": 55,
+    "defesa": 40
+  }
+]
