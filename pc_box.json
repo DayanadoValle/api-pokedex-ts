@@ -2,7 +2,10 @@
   {
     "id": 2,
     "nome": "ivysaur",
-    "tipos": ["grass", "poison"],
+    "tipos": [
+      "grass",
+      "poison"
+    ],
     "altura": 10,
     "peso": 130,
     "hp": 60,
@@ -10,13 +13,53 @@
     "defesa": 63
   },
   {
+    "id": 31,
+    "nome": "nidoqueen",
+    "tipos": [
+      "poison",
+      "ground"
+    ],
+    "altura": 13,
+    "peso": 600,
+    "hp": 90,
+    "ataque": 92,
+    "defesa": 87
+  },
+  {
     "id": 25,
     "nome": "pikachu",
-    "tipos": ["electric"],
+    "tipos": [
+      "electric"
+    ],
     "altura": 4,
     "peso": 60,
     "hp": 35,
     "ataque": 55,
     "defesa": 40
+  },
+  {
+    "id": 22,
+    "nome": "fearow",
+    "tipos": [
+      "normal",
+      "flying"
+    ],
+    "altura": 12,
+    "peso": 380,
+    "hp": 65,
+    "ataque": 90,
+    "defesa": 65
+  },
+  {
+    "id": 56,
+    "nome": "mankey",
+    "tipos": [
+      "fighting"
+    ],
+    "altura": 5,
+    "peso": 280,
+    "hp": 40,
+    "ataque": 80,
+    "defesa": 35
   }
 ]

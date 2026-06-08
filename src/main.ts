@@ -7,34 +7,46 @@ import { stdin as input, stdout as output } from "node:process";
 
 async function main(): Promise<void> {
   const catalogo = new CatalogoPokemon();
-  await catalogo.inicializar(); // Carrega os dados salvos via BoxService
+  await catalogo.inicializar();
 
   const rl = readline.createInterface({ input, output });
+
+  // 🔧 ADICIONADO: evita crash no Ctrl+C
+  rl.on("SIGINT", () => {
+    console.log("\nEncerrando...");
+    rl.close();
+    process.exit(0);
+  });
+
   let rodando = true;
 
-  // Dicionário de ações que elimina a necessidade de cascata de 'if' ou 'switch'
   const acoes: Record<string, () => Promise<void>> = {
     "1": async () => {
       const entrada = (await rl.question("\nDigite o nome ou ID do Pokémon: "))
         .trim()
         .toLowerCase();
+
       if (!entrada) throw new Error("Entrada inválida.");
 
       const pokemon = await buscarPokemon(entrada);
-      if (!pokemon) return; // O próprio buscarPokemon já cuida de registrar o erro da API
+      if (!pokemon) return;
 
       await catalogo.adicionar(pokemon);
     },
+
     "2": async () => catalogo.listar(),
+
     "3": async () => {
       const id = parseInt(
         await rl.question("\nDigite o ID para remover: "),
         10,
       );
+
       if (isNaN(id)) throw new Error("O ID precisa ser um número válido.");
 
       await catalogo.remover(id);
     },
+
     "4": async () => {
       console.log("\n --- Estatísticas do Catálogo ---");
       console.log(
@@ -47,13 +59,18 @@ async function main(): Promise<void> {
       )
         .trim()
         .toLowerCase();
+
       const filtrados = catalogo.filtrarPorTipo(tipo);
+
       console.log(
-        ` Pokémon do tipo [${tipo}]: ${filtrados.map((p) => p.nome).join(", ") || "Nenhum"}`,
+        ` Pokémon do tipo [${tipo}]: ${
+          filtrados.map((p) => p.nome).join(", ") || "Nenhum"
+        }`,
       );
     },
+
     "5": async () => {
-      console.log("\nSaindo da Pokédex... Até mais! ");
+      console.log("\nSaindo da Pokédex... Até mais!");
       rodando = false;
     },
   };
@@ -70,15 +87,12 @@ async function main(): Promise<void> {
     const opcao = (await rl.question("Escolha uma opção (1-5): ")).trim();
 
     try {
-      // Tenta executar a função mapeada para a string digitada.
-      // Se digitar algo fora de '1' a '5', estoura erro nativo capturado pelo catch.
       await acoes[opcao]();
     } catch (erro: any) {
       console.log(`\n Erro: ${erro.message || "Opção inválida!"}`);
     }
 
-    // Mantém a tela pausada para leitura caso o usuário não decida sair
-    if (opcao !== "5") {
+    if (rodando && opcao !== "5") {
       await rl.question("\nPressione [ENTER] para voltar ao menu...");
     }
   }
