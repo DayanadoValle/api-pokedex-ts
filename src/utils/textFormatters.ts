@@ -20,5 +20,3 @@ export function mensagemAviso(msg: string): string {
 export function mensagemErro(msg: string): string {
   return `[ERRO] ${msg}`;
 }
-
-
