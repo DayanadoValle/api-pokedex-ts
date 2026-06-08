@@ -5,13 +5,18 @@ import { mensagemErro, mensagemOk } from "../utils/textFormatters.js";
 const BASE_URL = "https://pokeapi.co/api/v2/pokemon";
 
 // Extrai o valor de um stat pelo nome
-function extrairStat(stats: PokemonApiResponse["stats"], nomeStat: string): number {
+function extrairStat(
+  stats: PokemonApiResponse["stats"],
+  nomeStat: string,
+): number {
   const encontrado = stats.find((s) => s.stat.name === nomeStat);
   return encontrado?.base_stat ?? 0;
 }
 
 // Busca um Pokémon na PokeAPI por nome ou ID
-export async function buscarPokemon(nomeOuId: string): Promise<PokemonResumo | null> {
+export async function buscarPokemon(
+  nomeOuId: string,
+): Promise<PokemonResumo | null> {
   const url = `${BASE_URL}/${nomeOuId.toLowerCase().trim()}`;
 
   try {
@@ -22,7 +27,9 @@ export async function buscarPokemon(nomeOuId: string): Promise<PokemonResumo | n
     }
 
     if (!resposta.ok) {
-      throw new APIError(`Erro ao buscar Pokémon: ${nomeOuId} (status ${resposta.status})`);
+      throw new APIError(
+        `Erro ao buscar Pokémon: ${nomeOuId} (status ${resposta.status})`,
+      );
     }
 
     const dados = (await resposta.json()) as PokemonApiResponse;

@@ -13,7 +13,9 @@ export class CatalogoPokemon {
   // Carrega catálogo do arquivo JSON ao iniciar
   async inicializar(): Promise<void> {
     this.pokemons = await lerCatalogo();
-    console.log(`[INFO] Catálogo carregado com ${this.pokemons.length} Pokémon(s).`);
+    console.log(
+      `[INFO] Catálogo carregado com ${this.pokemons.length} Pokémon(s).`,
+    );
   }
 
   // RF08 - Adicionar Pokémon (sem duplicatas)
@@ -63,7 +65,9 @@ export class CatalogoPokemon {
     // filter - RF11: remove o Pokémon
     this.pokemons = this.pokemons.filter((p) => p.id !== id);
     await salvarCatalogo(this.pokemons);
-    console.log(mensagemOk(`Pokémon #${id} (${encontrado.nome}) removido do catálogo.`));
+    console.log(
+      mensagemOk(`Pokémon #${id} (${encontrado.nome}) removido do catálogo.`),
+    );
   }
 
   // Busca um Pokémon no catálogo pelo nome
@@ -74,7 +78,7 @@ export class CatalogoPokemon {
   // Filtra Pokémon por tipo
   filtrarPorTipo(tipo: string): PokemonResumo[] {
     return this.pokemons.filter((p) =>
-      p.tipos.some((t) => t === tipo.toLowerCase())
+      p.tipos.some((t) => t === tipo.toLowerCase()),
     );
   }
 

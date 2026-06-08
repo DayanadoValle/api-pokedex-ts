@@ -4,7 +4,6 @@ export class APIError extends Error {
     this.name = "APIError";
     // Corrige o protótipo para o 'instanceof' funcionar no TypeScript/ES6
     Object.setPrototypeOf(this, APIError.prototype);
-
   }
 }
 
